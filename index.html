@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>g-AI — AI, Software, Robotics &amp; Simulation</title>
+    <meta name="description" content="g-AI builds AI, systems software, robotics, and real-time simulation." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      :root {
+        --bg: #080d16;
+        --surface: #0f1726;
+        --border: rgba(148, 197, 255, 0.16);
+        --text: #eef5ff;
+        --muted: #93a8c7;
+        --accent: #37c9ff;
+        --cyan: #5df2e2;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: var(--sans);
+        color: var(--text);
+        background:
+          radial-gradient(900px 520px at 50% -15%, rgba(24, 121, 241, 0.24), transparent 65%),
+          radial-gradient(620px 380px at 85% 5%, rgba(72, 220, 204, 0.11), transparent 60%),
+          var(--bg);
+        line-height: 1.55;
+      }
+      main {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 72px 24px 64px;
+        flex: 1;
+      }
+      .eyebrow {
+        margin: 0 0 12px;
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 3.2rem);
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+      }
+      .lead {
+        margin: 14px 0 38px;
+        max-width: 58ch;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 16px;
+      }
+      a.card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+      a.card:hover {
+        border-color: rgba(55, 201, 255, 0.45);
+        transform: translateY(-2px);
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 1.04rem;
+      }
+      .arrow { color: var(--accent); font-size: 0.95rem; }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      footer {
+        max-width: 820px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 24px 40px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      footer a { color: var(--accent); text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">AI · Software · Robotics · Simulation</p>
+      <h1>g-AI</h1>
+      <p class="lead">
+        Independent engineering lab building real-time simulations, robotics software, and native system tools.
+      </p>
+
+      <div class="grid">
+        <a class="card" href="https://0sfs.github.io/">
+          <div class="card-top">
+            <h2>0SFS</h2>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <p>Open-source WebGPU flight simulator with JSBSim flight dynamics and real-world scenery.</p>
+        </a>
+
+        <a class="card" href="https://foss-earth.github.io/">
+          <div class="card-top">
+            <h2>FOSS Earth</h2>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <p>Free and open-source interactive 3D Earth globe built to run directly in the browser.</p>
+        </a>
+
+        <a class="card" href="system-manager/">
+          <div class="card-top">
+            <h2>System Manager</h2>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+          <p>Native Rust Linux desktop &amp; CLI toolkit for disks, partitions, USB devices, and system modules.</p>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <span>g-AI</span>
+      <span><a href="https://github.com/g-AI-org">GitHub</a></span>
+    </footer>
+  </body>
+</html>

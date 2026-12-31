@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="blue" x2="0.28" y2="1">
+      <stop stop-color="#37C9FF"/>
+      <stop offset=".48" stop-color="#1879F1"/>
+      <stop offset="1" stop-color="#183AC0"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#D5FAFF" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#A4E6FF" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#5B7DFF" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x2=".19" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".5" stop-color="#F9FCFF"/>
+      <stop offset="1" stop-color="#CAE6FF"/>
+    </linearGradient>
+    <linearGradient id="track" x2="0" y2="1">
+      <stop stop-color="#092B87"/>
+      <stop offset="1" stop-color="#1356BF"/>
+    </linearGradient>
+    <linearGradient id="level" x2="0" y2="1">
+      <stop stop-color="#CAFFF5"/>
+      <stop offset=".5" stop-color="#75F7EA"/>
+      <stop offset="1" stop-color="#48DCCC"/>
+    </linearGradient>
+    <path id="base" d="M404 100H620C723 100 774 100 830 132C857 147 877 167 892 194C924 250 924 301 924 404V620C924 723 924 774 892 830C877 857 857 877 830 892C774 924 723 924 620 924H404C301 924 250 924 194 892C167 877 147 857 132 830C100 774 100 723 100 620V404C100 301 100 250 132 194C147 167 167 147 194 132C250 100 301 100 404 100Z"/>
+    <g id="rail">
+      <rect x="232" y="-37" width="560" height="84" rx="42" fill="#A2EEFF" opacity=".38"/>
+      <rect x="232" y="-42" width="560" height="84" rx="42" fill="url(#track)"/>
+    </g>
+    <g id="dial">
+      <circle r="94" cy="13" fill="#061E77" opacity=".18"/>
+      <circle r="85" cy="9" fill="#082060" opacity=".35"/>
+      <circle r="82" cy="4" fill="#A0CAFF"/>
+      <circle r="81" fill="url(#ceramic)" stroke="white" stroke-width="4"/>
+      <circle r="63" fill="none" stroke="#A7CDFF" stroke-opacity=".34" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#base" y="16" fill="#142751" opacity=".1"/>
+  <use href="#base" y="9" fill="#142751" opacity=".13"/>
+  <use href="#base" fill="url(#blue)" stroke="url(#edge)" stroke-width="7"/>
+  <use href="#rail" y="310"/>
+  <rect x="244" y="280" width="155" height="60" rx="30" fill="url(#level)"/>
+  <use href="#dial" x="399" y="310"/>
+  <use href="#rail" y="512"/>
+  <rect x="244" y="482" width="401" height="60" rx="30" fill="url(#level)"/>
+  <use href="#dial" x="645" y="512"/>
+  <use href="#rail" y="714"/>
+  <rect x="244" y="684" width="223" height="60" rx="30" fill="url(#level)"/>
+  <use href="#dial" x="467" y="714"/>
+</svg>
