@@ -7,7 +7,7 @@
 #   curl -fsSL https://g-ai.org/system-manager/install.sh | sh
 #
 # Flags (pass via `sh -s -- <flags>`):
-#   --version <ver>     Install a specific version (e.g. 0.2.0 or v0.2.0)
+#   --version <ver>     Install a specific version (e.g. '26.12.29#1')
 #   --bin-dir <dir>     Where commands are installed (default: ~/.local/bin)
 #   --data-dir <dir>    Where release files live (default: ~/.local/share/system-manager)
 #   --no-desktop        Skip Applications menu entry and icon installation
@@ -37,7 +37,7 @@ Usage:
   curl -fsSL https://g-ai.org/system-manager/install.sh | sh -s -- [options]
 
 Options:
-  --version <ver>     Install a specific version (e.g. 0.2.0)
+  --version <ver>     Install a specific version (e.g. '26.12.29#1')
   --bin-dir <dir>     Command directory (default: ~/.local/bin)
   --data-dir <dir>    Install data directory (default: ~/.local/share/system-manager)
   --no-desktop        Skip desktop menu entry and icon
@@ -63,8 +63,10 @@ quiet=false
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --version)
-      [ "$#" -ge 2 ] || { printf 'system-manager install: --version requires a value\n' >&2; exit 1; }
+      [ -n "${2:-}" ] || { printf 'system-manager install: --version requires a value\n' >&2; exit 1; }
       version="$2"; shift 2 ;;
+    --version=)
+      printf 'system-manager install: --version requires a value\n' >&2; exit 1 ;;
     --version=*)
       version="${1#*=}"; shift ;;
     --bin-dir)
@@ -468,9 +470,8 @@ download() {
   rm -f "$2.headers" "$2.errors" "$2.status"
 }
 
-step "Finding latest release..."
-version="${version#v}"
 if [ -z "$version" ]; then
+  step "Finding latest release..."
   tmp_index="$(mktemp)"
   trap 'rm -f "$tmp_index"' EXIT
   fetch "https://github.com/${repo}/releases/latest" "$tmp_index" "application/json" ||
@@ -484,15 +485,36 @@ if [ -z "$version" ]; then
   rm -f "$tmp_index"
   trap - EXIT
   [ -n "$version" ] || fail "no published release found in ${repo}; set SYSTEM_MANAGER_VERSION"
+else
+  version="${version#v}"
 fi
 
-stem="system-manager-${version}-${platform}-${arch}"
+# GitHub tags and filenames use -N because # starts a URL fragment.
+# Only a validated release identifier may become an installation directory.
+case "$version" in
+  '' | *[!0-9.#-]*) fail "invalid release version (expected e.g. '26.12.29#1')" ;;
+esac
+if ! printf '%s\n' "$version" | LC_ALL=C grep -Eq '^(0\.2\.0|[0-9]{2}\.[0-9]{2}\.[0-9]{2}([#-][1-9][0-9]*)?)$'; then
+  fail "invalid release version (expected e.g. '26.12.29#1')"
+fi
+version="$(printf '%s' "$version" | tr '-' '#')"
+artifact_version="$(printf '%s' "$version" | tr '#' '-')"
+release_url="${base_url}/v${artifact_version}"
+stem="system-manager-${artifact_version}-${platform}-${arch}"
 target_dir="${versions_dir}/${version}"
 stamp_expected="${version}:${platform}-${arch}"
 
+check_versions() {
+  for program in system-manager system-manager-app; do
+    reported="$("$1/$program" --version </dev/null)" || return 1
+    [ "$reported" = "$program $version" ] || return 1
+  done
+}
+
 already_installed=false
 if [ -x "${target_dir}/system-manager" ] && [ -x "${target_dir}/system-manager-app" ] &&
-  [ -f "${target_dir}/.install-complete" ] && [ "$(cat "${target_dir}/.install-complete")" = "$stamp_expected" ]; then
+  [ -f "${target_dir}/.install-complete" ] && [ "$(cat "${target_dir}/.install-complete")" = "$stamp_expected" ] &&
+  check_versions "$target_dir"; then
   already_installed=true
   step "System Manager ${version} (${arch}) is already installed."
 else
@@ -511,9 +533,9 @@ else
 
   step "Fetching checksums..."
   fetch_status=0
-  fetch "${base_url}/v${version}/SHA256SUMS" "${staging}/SHA256SUMS" || fetch_status=$?
+  fetch "$release_url/SHA256SUMS" "${staging}/SHA256SUMS" || fetch_status=$?
   if [ "$fetch_status" -eq 44 ]; then
-    fail "release v${version} was not found at ${base_url}/v${version}"
+    fail "release $version was not found at $release_url"
   elif [ "$fetch_status" -ne 0 ]; then
     fail "could not download SHA256SUMS for v${version}"
   fi
@@ -543,7 +565,7 @@ else
   [ -n "$archive" ] && [ -n "$expected" ] || fail "release v${version} has no archive for ${platform}-${arch}"
 
   step "Downloading ${archive}..."
-  download "${base_url}/v${version}/${archive}" "${staging}/${archive}" || fail "could not download ${archive}"
+  download "$release_url/$archive" "${staging}/${archive}" || fail "could not download ${archive}"
 
   step "Verifying SHA-256..."
   actual="$(checksum "${staging}/${archive}")"
@@ -560,8 +582,7 @@ else
   [ -x "${extracted}/system-manager-app" ] || fail "archive is missing system-manager-app executable"
 
   step "Verifying executables..."
-  "${extracted}/system-manager" --version </dev/null >/dev/null || fail "downloaded system-manager failed self-check"
-  "${extracted}/system-manager-app" --version </dev/null >/dev/null || fail "downloaded system-manager-app failed self-check"
+  check_versions "$extracted" || fail "CLI and desktop must both report System Manager $version"
   printf '%s\n' "$stamp_expected" > "${extracted}/.install-complete"
 
   rm -rf "$target_dir"

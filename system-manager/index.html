@@ -223,7 +223,10 @@ system-manager disks
 system-manager open storage
 
 <span class="dim"># Detailed disks, partitions, OS groups, and unallocated regions</span>
-system-manager inspect</pre>
+system-manager inspect
+
+<span class="dim"># Check the installed release</span>
+system-manager --version</pre>
       </section>
 
       <section>
@@ -232,7 +235,7 @@ system-manager inspect</pre>
 curl -fsSL https://g-ai.org/system-manager/install.sh | sh -s -- --no-desktop
 
 <span class="dim"># Pin a specific version</span>
-curl -fsSL https://g-ai.org/system-manager/install.sh | sh -s -- --version 0.2.0
+curl -fsSL https://g-ai.org/system-manager/install.sh | sh -s -- --version '26.12.29#1'
 
 <span class="dim"># Clean uninstall (keeps ~/.config/system-manager)</span>
 curl -fsSL https://g-ai.org/system-manager/install.sh | sh -s -- --uninstall</pre>
@@ -247,13 +250,7 @@ curl -fsSL https://g-ai.org/system-manager/install.sh | sh -s -- --uninstall</pr
       </footer>
     </main>
     <script>
-      const base = location.protocol.startsWith("http")
-        ? new URL("install.sh", location.href).href
-        : "https://g-ai.org/system-manager/install.sh";
-      const cmd = `curl -fsSL ${base} | sh`;
-      document.getElementById("install-cmd").innerHTML = `<span class="prompt">$</span>${cmd}`;
-      const optPre = document.getElementById("options-pre");
-      optPre.innerHTML = optPre.innerHTML.replaceAll("https://g-ai.org/system-manager/install.sh", base);
+      const cmd = "curl -fsSL https://g-ai.org/system-manager/install.sh | sh";
       const btn = document.getElementById("copy-btn");
       btn.addEventListener("click", async () => {
         try {
