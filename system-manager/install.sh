@@ -591,6 +591,17 @@ else
   trap - EXIT
 fi
 
+# The release CLI knows the upstream version and both pinned checksums.
+# Legacy releases have no setup command. Repeated installs also repair a
+# missing helper, without touching the host package database or any disk.
+if "$target_dir/system-manager" --help 2>/dev/null | grep -q 'setup-btrfs'; then
+  step "Setting up Btrfs support..."
+  if ! "$target_dir/system-manager" setup-btrfs >/dev/null 2>&1; then
+    if "$interactive"; then printf '\r\033[2K' >&2; fi
+    printf '  %sNote:%s Btrfs tools unavailable right now; click Install Btrfs tools in Storage to retry.\n' "$yellow" "$reset" >&2
+  fi
+fi
+
 # Remember previously active version (if any) so pruning preserves it for rollback.
 prev_active=""
 if [ -L "${sm_home}/current" ]; then
